@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sneka P — Hospital Administration &amp; Patient Care</title>
+<meta name="description" content="Portfolio of Sneka P — BSc Hospital Administration student, Diploma in Patient Care, staff nurse experience." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================= TOKENS ============================= */
+:root{
+  --deep:#0A3D62;
+  --deep-2:#0E2F47;
+  --teal:#12777D;
+  --teal-light:#3FA7AD;
+  --sky:#EAF3FA;
+  --sky-2:#F5FAFD;
+  --white:#FFFFFF;
+  --ink:#12202B;
+  --mute:#5A7286;
+  --line:#D8E6EE;
+  --gold:#B8902E;
+  --shadow: 0 20px 50px -20px rgba(10,61,98,0.25);
+  --shadow-sm: 0 8px 24px -12px rgba(10,61,98,0.22);
+  --radius: 22px;
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+}
+
+body{
+  margin:0;
+  background:var(--sky-2);
+  color:var(--ink);
+  font-family:'Plus Jakarta Sans', -apple-system, sans-serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.6;
+}
+
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+button{ font-family:inherit; cursor:pointer; }
+::selection{ background:var(--teal); color:#fff; }
+
+.wrap{
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 28px;
+}
+
+h1,h2,h3,h4{
+  font-family:'Fraunces', serif;
+  color:var(--deep-2);
+  margin:0;
+  letter-spacing:-0.01em;
+}
+
+.eyebrow{
+  font-family:'Space Mono', monospace;
+  font-size:12px;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:var(--teal);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  margin-bottom:14px;
+}
+.eyebrow::before{
+  content:"";
+  width:26px;
+  height:2px;
+  background:var(--teal);
+  display:inline-block;
+}
+
+:focus-visible{
+  outline:3px solid var(--teal);
+  outline-offset:3px;
+  border-radius:4px;
+}
+
+/* ============================= BACKDROP SHAPES ============================= */
+.bg-shapes{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+.blob{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(70px);
+  opacity:0.35;
+  will-change:transform;
+}
+.blob-1{ width:520px; height:520px; background:radial-gradient(circle,var(--teal-light),transparent 70%); top:-160px; right:-120px; animation:drift1 26s ease-in-out infinite; }
+.blob-2{ width:460px; height:460px; background:radial-gradient(circle,var(--deep),transparent 70%); bottom:5%; left:-160px; opacity:0.22; animation:drift2 30s ease-in-out infinite; }
+.blob-3{ width:340px; height:340px; background:radial-gradient(circle,#C9E4EE,transparent 70%); top:45%; right:12%; opacity:0.5; animation:drift1 22s ease-in-out infinite reverse; }
+
+@keyframes drift1{
+  0%,100%{ transform:translate(0,0) scale(1); }
+  50%{ transform:translate(-40px,50px) scale(1.08); }
+}
+@keyframes drift2{
+  0%,100%{ transform:translate(0,0) scale(1); }
+  50%{ transform:translate(50px,-30px) scale(1.05); }
+}
+
+/* ============================= NAV ============================= */
+header{
+  position:fixed;
+  top:0; left:0; right:0;
+  z-index:100;
+  padding:16px 0;
+  transition:all .4s var(--ease);
+}
+header.scrolled{
+  background:rgba(255,255,255,0.78);
+  backdrop-filter:blur(16px) saturate(160%);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);
+  box-shadow:0 6px 30px -18px rgba(10,61,98,0.35);
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+}
+nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo{
+  font-family:'Fraunces', serif;
+  font-weight:600;
+  font-size:20px;
+  color:var(--deep-2);
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+.logo .dot{
+  width:9px; height:9px; border-radius:50%;
+  background:var(--teal);
+  box-shadow:0 0 0 4px rgba(18,119,125,0.18);
+  animation:pulseDot 2.4s ease-in-out infinite;
+}
+@keyframes pulseDot{
+  0%,100%{ box-shadow:0 0 0 4px rgba(18,119,125,0.18); }
+  50%{ box-shadow:0 0 0 8px rgba(18,119,125,0.05); }
+}
+.nav-links{
+  display:flex;
+  gap:6px;
+  align-items:center;
+  list-style:none;
+  margin:0; padding:0;
+}
+.nav-links a{
+  font-size:14.5px;
+  font-weight:600;
+  color:var(--deep-2);
+  padding:9px 15px;
+  border-radius:999px;
+  position:relative;
+  transition:background .3s, color .3s;
+}
+.nav-links a:hover{ background:var(--sky); color:var(--teal); }
+
+.nav-cta{
+  background:var(--deep);
+  color:#fff !important;
+  padding:10px 20px !important;
+  border-radius:999px;
+  font-weight:700 !important;
+  box-shadow:var(--shadow-sm);
+  transition:transform .3s var(--ease), box-shadow .3s;
+}
+.nav-cta:hover{ transform:translateY(-2px); box-shadow:0 14px 28px -12px rgba(10,61,98,0.45); background:var(--teal); }
+
+.burger{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  background:none;
+  border:none;
+  padding:8px;
+  z-index:110;
+}
+.burger span{
+  width:24px; height:2.4px;
+  background:var(--deep-2);
+  border-radius:2px;
+  transition:transform .3s var(--ease), opacity .3s;
+}
+.burger.open span:nth-child(1){ transform:translateY(7.4px) rotate(45deg); }
+.burger.open span:nth-child(2){ opacity:0; }
+.burger.open span:nth-child(3){ transform:translateY(-7.4px) rotate(-45deg); }
+
+/* ============================= HERO ============================= */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding:150px 0 90px;
+  z-index:1;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.15fr 0.85fr;
+  gap:56px;
+  align-items:center;
+}
+.hero-copy .eyebrow{ opacity:0; animation:fadeUp .8s var(--ease) .1s forwards; }
+.hero h1{
+  font-size:clamp(38px, 5.4vw, 64px);
+  line-height:1.06;
+  font-weight:600;
+  overflow:hidden;
+}
+.hero h1 .line{
+  display:block;
+  overflow:hidden;
+}
+.hero h1 .line span{
+  display:block;
+  transform:translateY(115%);
+  animation:lineUp .9s var(--ease) forwards;
+}
+.hero h1 .line:nth-child(1) span{ animation-delay:.18s; }
+.hero h1 .line:nth-child(2) span{ animation-delay:.32s; }
+.hero h1 .line:nth-child(3) span{ animation-delay:.46s; color:var(--teal); font-style:italic; font-weight:500;}
+
+@keyframes lineUp{ to{ transform:translateY(0); } }
+@keyframes fadeUp{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:translateY(0); } }
+
+.hero p.lead{
+  margin-top:22px;
+  max-width:480px;
+  font-size:17px;
+  color:var(--mute);
+  opacity:0;
+  animation:fadeUp .8s var(--ease) .65s forwards;
+}
+.hero-actions{
+  display:flex;
+  gap:14px;
+  margin-top:34px;
+  flex-wrap:wrap;
+  opacity:0;
+  animation:fadeUp .8s var(--ease) .8s forwards;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:14px 26px;
+  border-radius:999px;
+  font-weight:700;
+  font-size:14.5px;
+  border:1.5px solid transparent;
+  transition:transform .35s var(--ease), box-shadow .35s, background .35s, color .35s;
+}
+.btn-primary{
+  background:var(--deep);
+  color:#fff;
+  box-shadow:var(--shadow-sm);
+}
+.btn-primary:hover{ transform:translateY(-3px); box-shadow:0 18px 34px -14px rgba(10,61,98,0.5); background:var(--teal); }
+.btn-ghost{
+  border-color:var(--line);
+  color:var(--deep-2);
+  background:rgba(255,255,255,0.6);
+}
+.btn-ghost:hover{ border-color:var(--teal); color:var(--teal); transform:translateY(-3px); }
+
+.hero-stats{
+  display:flex;
+  gap:34px;
+  margin-top:52px;
+  opacity:0;
+  animation:fadeUp .8s var(--ease) .95s forwards;
+}
+.hero-stats .stat b{
+  font-family:'Fraunces', serif;
+  font-size:30px;
+  color:var(--deep);
+  display:block;
+  font-weight:600;
+}
+.hero-stats .stat span{
+  font-size:12.5px;
+  color:var(--mute);
+  letter-spacing:0.02em;
+}
+
+/* ---- hero photo ---- */
+.hero-visual{
+  position:relative;
+  display:flex;
+  justify-content:center;
+  perspective:1400px;
+}
+.photo-frame{
+  position:relative;
+  width:100%;
+  max-width:380px;
+  border-radius:32px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  transform-style:preserve-3d;
+  transition:transform .25s var(--ease);
+  border:6px solid #fff;
+  opacity:0;
+  animation:fadeUp 1s var(--ease) .35s forwards;
+}
+.photo-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  aspect-ratio:3/4;
+}
+.photo-ring{
+  position:absolute;
+  inset:-26px;
+  border:1.5px dashed rgba(18,119,125,0.35);
+  border-radius:44px;
+  animation:spin 40s linear infinite;
+  pointer-events:none;
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+
+.chip{
+  position:absolute;
+  background:#fff;
+  border-radius:16px;
+  padding:12px 16px;
+  box-shadow:var(--shadow-sm);
+  font-size:13px;
+  font-weight:700;
+  color:var(--deep-2);
+  display:flex;
+  align-items:center;
+  gap:9px;
+  border:1px solid var(--line);
+  animation:floatChip 5s ease-in-out infinite;
+}
+.chip svg{ flex-shrink:0; }
+.chip-1{ top:6%; left:-9%; animation-delay:.2s; }
+.chip-2{ bottom:10%; right:-11%; animation-delay:1.1s; }
+.chip small{ display:block; font-weight:500; color:var(--mute); font-size:10.5px; font-family:'Space Mono',monospace; letter-spacing:.03em;}
+@keyframes floatChip{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-12px); }
+}
+
+.scroll-cue{
+  position:absolute;
+  bottom:26px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  font-family:'Space Mono',monospace;
+  font-size:10.5px;
+  letter-spacing:.14em;
+  color:var(--mute);
+  text-transform:uppercase;
+  opacity:0.8;
+}
+.scroll-cue .stick{
+  width:1.5px; height:34px;
+  background:linear-gradient(var(--teal), transparent);
+  animation:cue 1.8s ease-in-out infinite;
+}
+@keyframes cue{ 0%{ transform:scaleY(0.3); opacity:.3; transform-origin:top;} 50%{ transform:scaleY(1); opacity:1;} 100%{transform:scaleY(0.3);opacity:.3;transform-origin:bottom;} }
+
+/* ============================= PULSE DIVIDER (signature) ============================= */
+.pulse-divider{
+  position:relative;
+  width:100%;
+  height:64px;
+  overflow:hidden;
+  z-index:1;
+}
+.pulse-divider svg{
+  width:200%;
+  height:100%;
+  animation:pulseScroll 14s linear infinite;
+}
+@keyframes pulseScroll{
+  from{ transform:translateX(0); }
+  to{ transform:translateX(-50%); }
+}
+.pulse-divider path{
+  stroke:var(--teal);
+  stroke-width:2;
+  fill:none;
+  opacity:0.55;
+}
+
+/* ============================= SECTIONS ============================= */
+section{
+  position:relative;
+  z-index:1;
+  padding:110px 0;
+}
+.section-head{
+  max-width:640px;
+  margin-bottom:56px;
+}
+.section-head h2{
+  font-size:clamp(30px,4vw,42px);
+  font-weight:600;
+  line-height:1.15;
+}
+.section-head p{
+  color:var(--mute);
+  margin-top:14px;
+  font-size:16px;
+  max-width:540px;
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(36px);
+  transition:opacity .8s var(--ease), transform .8s var(--ease);
+}
+.reveal.in{ opacity:1; transform:translateY(0); }
+.reveal-stagger > *{ transition-delay:calc(var(--i,0) * 90ms); }
+
+/* ---- ABOUT ---- */
+.about{ background:var(--white); }
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:start;
+}
+.about-text p{ font-size:16.5px; color:var(--ink); margin:0 0 18px; }
+.about-text p:last-child{ margin-bottom:0; }
+.lang-row{
+  display:flex;
+  gap:12px;
+  margin-top:26px;
+  flex-wrap:wrap;
+}
+.lang-pill{
+  border:1.5px solid var(--line);
+  padding:8px 18px;
+  border-radius:999px;
+  font-size:13.5px;
+  font-weight:700;
+  color:var(--deep);
+  background:var(--sky-2);
+}
+
+.stat-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.stat-card{
+  background:linear-gradient(160deg, var(--sky), #fff 70%);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:26px 22px;
+  transition:transform .4s var(--ease), box-shadow .4s;
+}
+.stat-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-sm); }
+.stat-card b{
+  font-family:'Fraunces',serif;
+  font-size:36px;
+  color:var(--deep);
+  display:block;
+  font-weight:600;
+}
+.stat-card span{
+  font-size:13px;
+  color:var(--mute);
+  font-weight:600;
+}
+
+/* ---- SKILLS ---- */
+.skills{ background:var(--sky-2); }
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.skill-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:28px 24px;
+  transition:transform .3s var(--ease), box-shadow .3s, border-color .3s;
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.skill-card:hover{ box-shadow:var(--shadow); border-color:transparent; }
+.skill-icon{
+  width:46px; height:46px;
+  border-radius:14px;
+  background:linear-gradient(145deg, var(--deep), var(--teal));
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:18px;
+  box-shadow:0 10px 20px -8px rgba(18,119,125,0.5);
+}
+.skill-card h4{ font-size:16.5px; font-weight:600; margin-bottom:8px; color:var(--deep-2); }
+.skill-card p{ font-size:13.5px; color:var(--mute); margin:0; }
+
+.tech-row{
+  display:flex;
+  gap:14px;
+  margin-top:26px;
+  flex-wrap:wrap;
+}
+.tech-tag{
+  background:var(--deep-2);
+  color:#fff;
+  font-family:'Space Mono',monospace;
+  font-size:12.5px;
+  padding:9px 16px;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+/* ---- EDUCATION timeline ---- */
+.timeline{
+  position:relative;
+  margin-top:10px;
+}
+.timeline::before{
+  content:"";
+  position:absolute;
+  left:19px;
+  top:6px;
+  bottom:6px;
+  width:2px;
+  background:repeating-linear-gradient(to bottom, var(--line) 0 6px, transparent 6px 12px);
+}
+.t-item{
+  position:relative;
+  padding-left:60px;
+  margin-bottom:44px;
+}
+.t-item:last-child{ margin-bottom:0; }
+.t-dot{
+  position:absolute;
+  left:6px; top:2px;
+  width:28px; height:28px;
+  border-radius:50%;
+  background:#fff;
+  border:2.5px solid var(--teal);
+  display:flex; align-items:center; justify-content:center;
+  z-index:2;
+}
+.t-dot::after{
+  content:"";
+  width:8px; height:8px;
+  border-radius:50%;
+  background:var(--teal);
+}
+.t-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:22px 26px;
+  transition:transform .35s var(--ease), box-shadow .35s;
+}
+.t-card:hover{ transform:translateX(6px); box-shadow:var(--shadow-sm); }
+.t-card .t-date{
+  font-family:'Space Mono',monospace;
+  font-size:11.5px;
+  color:var(--teal);
+  letter-spacing:.05em;
+  font-weight:700;
+}
+.t-card h4{ font-size:19px; margin-top:6px; font-weight:600; color:var(--deep-2); }
+.t-card p.org{ color:var(--mute); font-size:14px; margin-top:4px; font-weight:600; }
+.t-card p.desc{ color:var(--ink); font-size:14.5px; margin-top:10px; }
+
+/* ---- EXPERIENCE cards ---- */
+.experience{ background:var(--white); }
+.exp-hero-card{
+  background:linear-gradient(135deg, var(--deep) 0%, var(--teal) 100%);
+  border-radius:26px;
+  padding:38px 40px;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+  margin-bottom:38px;
+}
+.exp-hero-card::before{
+  content:"";
+  position:absolute;
+  right:-40px; top:-40px;
+  width:200px; height:200px;
+  border-radius:50%;
+  border:1.5px dashed rgba(255,255,255,0.3);
+}
+.exp-hero-card .t-date{ color:rgba(255,255,255,0.85); font-family:'Space Mono',monospace; font-size:12px; letter-spacing:.06em; font-weight:700;}
+.exp-hero-card h3{ color:#fff; font-size:26px; margin-top:10px; font-weight:600; }
+.exp-hero-card p{ color:rgba(255,255,255,0.88); margin-top:10px; max-width:520px; font-size:15px; }
+.exp-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(255,255,255,0.16);
+  padding:8px 16px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:700;
+  margin-top:18px;
+}
+
+.internship-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+.i-card{
+  background:var(--sky-2);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:26px;
+  transition:transform .35s var(--ease), box-shadow .35s, background .35s;
+}
+.i-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-sm); background:#fff; }
+.i-card .t-date{ font-family:'Space Mono',monospace; font-size:11px; color:var(--teal); font-weight:700; letter-spacing:.04em;}
+.i-card h4{ font-size:17px; margin-top:8px; color:var(--deep-2); font-weight:600; }
+.i-card p{ font-size:13.8px; color:var(--mute); margin-top:8px; }
+
+/* ---- EXTRACURRICULAR ---- */
+.extra{ background:var(--sky-2); }
+.extra-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+.x-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:26px;
+  display:flex;
+  gap:18px;
+  align-items:flex-start;
+  transition:transform .35s var(--ease), box-shadow .35s;
+}
+.x-card:hover{ transform:translateY(-5px); box-shadow:var(--shadow-sm); }
+.x-icon{
+  width:42px; height:42px;
+  border-radius:12px;
+  background:var(--sky);
+  color:var(--teal);
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+}
+.x-card h4{ font-size:15.5px; font-weight:700; color:var(--deep-2); margin-bottom:6px; }
+.x-card p{ font-size:13.6px; color:var(--mute); margin:0; }
+
+/* ---- RESUME ---- */
+.resume{ background:var(--white); }
+.resume-panel{
+  display:grid;
+  grid-template-columns:0.8fr 1.2fr;
+  gap:48px;
+  align-items:center;
+  background:linear-gradient(160deg,var(--sky),#fff);
+  border:1px solid var(--line);
+  border-radius:28px;
+  padding:44px;
+}
+.resume-thumb{
+  position:relative;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  cursor:pointer;
+  border:6px solid #fff;
+  transition:transform .4s var(--ease);
+}
+.resume-thumb:hover{ transform:translateY(-6px) rotate(-1deg); }
+.resume-thumb img{ width:100%; display:block; }
+.resume-thumb .overlay{
+  position:absolute; inset:0;
+  background:rgba(10,61,98,0.55);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0;
+  transition:opacity .3s;
+  color:#fff;
+  font-weight:700;
+  font-size:14px;
+  gap:8px;
+}
+.resume-thumb:hover .overlay{ opacity:1; }
+.resume-copy h3{ font-size:26px; font-weight:600; margin-bottom:14px; }
+.resume-copy p{ color:var(--mute); font-size:15.5px; margin-bottom:26px; }
+.resume-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(9,30,45,0.72);
+  backdrop-filter:blur(6px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:1000;
+  padding:26px;
+  opacity:0;
+  transition:opacity .3s;
+}
+.modal.open{ display:flex; opacity:1; }
+.modal-inner{
+  background:#fff;
+  border-radius:18px;
+  max-width:560px;
+  width:100%;
+  max-height:88vh;
+  overflow:auto;
+  position:relative;
+  transform:scale(0.92);
+  transition:transform .35s var(--ease);
+}
+.modal.open .modal-inner{ transform:scale(1); }
+.modal-inner img{ width:100%; display:block; border-radius:18px 18px 0 0; }
+.modal-close{
+  position:absolute;
+  top:14px; right:14px;
+  width:38px; height:38px;
+  border-radius:50%;
+  background:#fff;
+  border:none;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:var(--shadow-sm);
+  font-size:18px;
+  color:var(--deep-2);
+  z-index:2;
+}
+.modal-caption{ padding:18px 22px; font-size:13.5px; color:var(--mute); }
+
+/* ---- CONTACT ---- */
+.contact{
+  background:linear-gradient(155deg, var(--deep-2) 0%, var(--deep) 55%, var(--teal) 130%);
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+}
+.contact::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,0.14) 1px, transparent 0);
+  background-size:26px 26px;
+  opacity:0.5;
+}
+.contact .section-head h2{ color:#fff; }
+.contact .section-head p{ color:rgba(255,255,255,0.75); }
+.contact .eyebrow{ color:#BFE7EA; }
+.contact .eyebrow::before{ background:#BFE7EA; }
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+  position:relative;
+  z-index:1;
+}
+.c-card{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.18);
+  border-radius:20px;
+  padding:26px;
+  transition:transform .35s var(--ease), background .35s;
+  display:flex;
+  gap:16px;
+  align-items:flex-start;
+}
+.c-card:hover{ transform:translateY(-6px); background:rgba(255,255,255,0.14); }
+.c-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:rgba(255,255,255,0.14);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.c-card h4{ font-size:14px; color:rgba(255,255,255,0.65); font-weight:600; text-transform:uppercase; letter-spacing:.04em; font-family:'Space Mono',monospace; font-size:11px;}
+.c-card p{ font-size:16px; font-weight:600; margin-top:6px; word-break:break-word; }
+.c-card a:hover{ text-decoration:underline; }
+
+footer{
+  position:relative;
+  z-index:1;
+  text-align:center;
+  padding:32px 20px 40px;
+  font-size:13px;
+  color:rgba(255,255,255,0.6);
+}
+footer b{ color:#fff; }
+
+/* ============================= RESPONSIVE ============================= */
+@media (max-width:980px){
+  .hero-grid{ grid-template-columns:1fr; text-align:center; }
+  .hero p.lead{ margin-left:auto; margin-right:auto; }
+  .hero-stats{ justify-content:center; }
+  .hero-visual{ margin-top:20px; order:-1; }
+  .about-grid{ grid-template-columns:1fr; gap:40px; }
+  .skills-grid{ grid-template-columns:repeat(2,1fr); }
+  .internship-grid{ grid-template-columns:1fr; }
+  .extra-grid{ grid-template-columns:1fr; }
+  .resume-panel{ grid-template-columns:1fr; text-align:center; }
+  .resume-thumb{ max-width:280px; margin:0 auto; }
+  .resume-actions{ justify-content:center; }
+  .contact-grid{ grid-template-columns:1fr; }
+}
+
+@media (max-width:720px){
+  .nav-links{
+    position:fixed;
+    top:0; right:0;
+    height:100vh;
+    width:min(78vw, 320px);
+    background:#fff;
+    flex-direction:column;
+    align-items:flex-start;
+    padding:100px 30px 30px;
+    gap:6px;
+    box-shadow:-16px 0 40px -20px rgba(10,61,98,0.4);
+    transform:translateX(100%);
+    transition:transform .4s var(--ease);
+  }
+  .nav-links.open{ transform:translateX(0); }
+  .nav-links a{ width:100%; padding:14px 12px; font-size:16px; }
+  .burger{ display:flex; }
+  .nav-cta{ margin-top:10px; text-align:center; }
+  section{ padding:76px 0; }
+  .wrap{ padding:0 20px; }
+  .stat-grid{ grid-template-columns:1fr 1fr; }
+  .skills-grid{ grid-template-columns:1fr 1fr; }
+  .chip{ display:none; }
+  .hero{ padding-top:120px; }
+  .exp-hero-card{ padding:28px 24px; }
+  .resume-panel{ padding:28px 22px; }
+}
+
+@media (max-width:480px){
+  .skills-grid{ grid-template-columns:1fr; }
+  .stat-grid{ grid-template-columns:1fr; }
+  .hero-stats{ gap:22px; flex-wrap:wrap; }
+}
+
+/* Overlay scrim to prevent horizontal scroll from blobs */
+html,body{ max-width:100%; overflow-x:hidden; }
+</style>
+</head>
+<body>
+
+<div class="bg-shapes" aria-hidden="true">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<!-- ============================= NAV ============================= -->
+<header id="siteHeader">
+  <div class="wrap">
+    <nav>
+      <a href="#home" class="logo"><span class="dot"></span>Sneka P.</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+      <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================= HERO ============================= -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Hospital Administration · Patient Care</p>
+      <h1>
+        <span class="line"><span>Care, delivered with</span></span>
+        <span class="line"><span>structure, empathy</span></span>
+        <span class="line"><span>and precision.</span></span>
+      </h1>
+      <p class="lead">I'm Sneka P — a BSc Hospital Administration student with a Diploma in Patient Care and a year of hands-on clinical experience, building a career at the intersection of healthcare operations and patient wellbeing.</p>
+      <div class="hero-actions">
+        <a href="#resume" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3v13m0 0l-4.5-4.5M12 16l4.5-4.5M4 21h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          View Resume
+        </a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b data-count="1">0</b><span>Year, Staff Nurse</span></div>
+        <div class="stat"><b data-count="4">0</b><span>Internships &amp; Projects</span></div>
+        <div class="stat"><b data-count="2">0</b><span>Languages Spoken</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="photo-ring"></div>
+      <div class="photo-frame" id="tiltPhoto">
+        <img src="profile.jpg" alt="Portrait of Sneka P" />
+      </div>
+      <div class="chip chip-1">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 10.5V7a2 2 0 00-2-2h-4V3a2 2 0 00-2-2h-4a2 2 0 00-2 2v2H4a2 2 0 00-2 2v3.5M22 10.5v8a2 2 0 01-2 2H4a2 2 0 01-2-2v-8M22 10.5H2M9 14h6" stroke="#12777D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>BSc Hospital<br><small>Administration · 2023–26</small></span>
+      </div>
+      <div class="chip chip-2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.5l4 4 11-11" stroke="#12777D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Diploma in<br><small>Patient Care</small></span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="stick"></span></div>
+</section>
+
+<!-- ============================= PULSE DIVIDER ============================= -->
+<div class="pulse-divider" aria-hidden="true">
+  <svg viewBox="0 0 1600 64" preserveAspectRatio="none">
+    <path d="M0,32 L120,32 L145,32 L160,10 L180,58 L200,32 L230,32 L360,32 L385,32 L400,10 L420,58 L440,32 L470,32 L600,32 L625,32 L640,10 L660,58 L680,32 L710,32 L840,32 L865,32 L880,10 L900,58 L920,32 L950,32 L1080,32 L1105,32 L1120,10 L1140,58 L1160,32 L1190,32 L1320,32 L1345,32 L1360,10 L1380,58 L1400,32 L1430,32 L1600,32"/>
+    <path d="M1600,32 L1720,32 L1745,32 L1760,10 L1780,58 L1800,32 L1830,32 L1960,32 L1985,32 L2000,10 L2020,58 L2040,32 L2070,32 L2200,32 L2225,32 L2240,10 L2260,58 L2280,32 L2310,32 L2440,32 L2465,32 L2480,10 L2500,58 L2520,32 L2550,32 L2680,32 L2705,32 L2720,10 L2740,58 L2760,32 L2790,32 L2920,32 L2945,32 L2960,10 L2980,58 L3000,32 L3030,32 L3200,32"/>
+  </svg>
+</div>
+
+<!-- ============================= ABOUT ============================= -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <div class="section-head reveal">
+          <p class="eyebrow">About</p>
+          <h2>A quick learner, grounded in patient‑first thinking.</h2>
+        </div>
+        <div class="about-text reveal">
+          <p>Self-motivated and a quick learner with strong interpersonal skills, I'm passionate about learning new things and delivering quality work. I'm eager to learn, adapt, and contribute effectively to a professional healthcare environment.</p>
+          <p>My path so far combines a Diploma in Patient Care with an ongoing BSc in Hospital Administration, backed by real ward experience as a staff nurse and multiple hospital internships focused on operations and patient wellbeing.</p>
+        </div>
+        <div class="lang-row reveal">
+          <span class="lang-pill">🗣️ Tamil</span>
+          <span class="lang-pill">🗣️ English</span>
+        </div>
+      </div>
+      <div class="stat-grid reveal reveal-stagger">
+        <div class="stat-card" style="--i:0"><b>1+</b><span>Year of clinical experience</span></div>
+        <div class="stat-card" style="--i:1"><b>4</b><span>Internships &amp; field projects</span></div>
+        <div class="stat-card" style="--i:2"><b>2026</b><span>Expected graduation</span></div>
+        <div class="stat-card" style="--i:3"><b>2</b><span>Certificates &amp; recognitions</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= SKILLS ============================= -->
+<section class="skills" id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Skills</p>
+      <h2>What I bring to the ward and the front desk.</h2>
+      <p>A blend of interpersonal strengths built for fast-paced healthcare settings.</p>
+    </div>
+    <div class="skills-grid reveal reveal-stagger">
+      <div class="skill-card" style="--i:0">
+        <div class="skill-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 8v4l3 3M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h4>Adaptable &amp; Quick Learner</h4>
+        <p>Good adaptability and time-management skills that keep pace with a busy hospital environment.</p>
+      </div>
+      <div class="skill-card" style="--i:1">
+        <div class="skill-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.38 8.38 0 01-9 8.4A8.5 8.5 0 013 12a8.38 8.38 0 018.1-8.5A8.5 8.5 0 0121 11.5z" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h4>Communication</h4>
+        <p>Strong communication and interpersonal skills for working with patients, staff and teams.</p>
+      </div>
+      <div class="skill-card" style="--i:2">
+        <div class="skill-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h4>Team &amp; Independent Work</h4>
+        <p>Comfortable taking ownership solo or collaborating closely as part of a care team.</p>
+      </div>
+      <div class="skill-card" style="--i:3">
+        <div class="skill-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h4>Multitasking</h4>
+        <p>Skilled at multitasking and handling responsibilities efficiently under pressure.</p>
+      </div>
+    </div>
+    <div class="tech-row reveal">
+      <span class="tech-tag">⌨️ Type Writing</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= EDUCATION ============================= -->
+<section class="education" id="education">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Education</p>
+      <h2>Academic foundation in care &amp; administration.</h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <div class="t-card">
+          <span class="t-date">2023 – 2026</span>
+          <h4>BSc Hospital Administration</h4>
+          <p class="org">Seethalakshmi Ramaswami College, Bharathidasan University</p>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <div class="t-card">
+          <span class="t-date">2020 – 2022</span>
+          <h4>Diploma in Patient Care</h4>
+          <p class="org">Vinayaka Educational Institute</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= EXPERIENCE ============================= -->
+<section class="experience" id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Experience</p>
+      <h2>Hands-on time in hospitals, wards &amp; internships.</h2>
+    </div>
+
+    <div class="exp-hero-card reveal">
+      <span class="t-date">2022 – 2023</span>
+      <h3>Staff Nurse — KMC Speciality Hospital</h3>
+      <p>One year of direct patient care experience, applying clinical training in a real hospital setting.</p>
+      <span class="exp-badge">💼 1 Year of Experience</span>
+    </div>
+
+    <div class="internship-grid reveal reveal-stagger">
+      <div class="i-card" style="--i:0">
+        <span class="t-date">2026 · 2 MONTHS</span>
+        <h4>Maa Kauvery Hospital</h4>
+        <p>Completed a 2-month internship training program, gaining extended exposure to hospital operations.</p>
+      </div>
+      <div class="i-card" style="--i:1">
+        <span class="t-date">2025 · 10 DAYS</span>
+        <h4>ABC Hospital</h4>
+        <p>Internship training program; presented an awareness session titled "A Breath of Fresh Air: Lung Health".</p>
+      </div>
+      <div class="i-card" style="--i:2">
+        <span class="t-date">2024 · 10 DAYS</span>
+        <h4>GVN Riverside Hospital</h4>
+        <p>Completed a 10-day internship training programme, building foundational hospital-floor exposure.</p>
+      </div>
+      <div class="i-card" style="--i:3">
+        <span class="t-date">FIELD PROJECT</span>
+        <h4>SMS Hospital</h4>
+        <p>"A Study on Improving Data Management Skill for Hospital Staffs" — a field project on operational efficiency.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= EXTRACURRICULAR ============================= -->
+<section class="extra" id="extra">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Beyond the Ward</p>
+      <h2>Extra-curricular activities &amp; recognitions.</h2>
+    </div>
+    <div class="extra-grid reveal reveal-stagger">
+      <div class="x-card" style="--i:0">
+        <div class="x-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 15a5 5 0 100-10 5 5 0 000 10zM8.21 13.89L7 23l5-3 5 3-1.21-9.12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div>
+          <h4>Professional Placement Training Certificate</h4>
+          <p>Short-term professional placement training program held by the institute for career development, Bharathidasan University — 2025.</p>
+        </div>
+      </div>
+      <div class="x-card" style="--i:1">
+        <div class="x-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.2 21 12 17.27 5.8 21 7 14.14l-5-4.87 7.1-1.01L12 2z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div>
+          <h4>"Enhancing Concentration &amp; Memory"</h4>
+          <p>Participated in an institution-organized competition focused on sharpening concentration and memory skills.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= RESUME ============================= -->
+<section class="resume" id="resume">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Resume</p>
+      <h2>The full picture, in one document.</h2>
+    </div>
+    <div class="resume-panel reveal">
+      <div class="resume-thumb" id="resumeThumb" role="button" tabindex="0" aria-label="Open resume preview">
+        <img src="resume-preview.jpg" alt="Preview of Sneka P's resume" />
+        <div class="overlay">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 3h6v6M14 10l7-7M9 21H3v-6M10 14l-7 7M21 14v4a3 3 0 01-3 3h-4M14 3H10a3 3 0 00-3 3v4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Click to preview
+        </div>
+      </div>
+      <div class="resume-copy">
+        <h3>Download my complete resume</h3>
+        <p>Get a clean, print-ready PDF covering my education, hospital experience, internships and skills — or preview it right here first.</p>
+        <div class="resume-actions">
+          <a href="Sneka_P_Resume.pdf" download class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3v13m0 0l-4.5-4.5M12 16l4.5-4.5M4 21h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download PDF
+          </a>
+          <button class="btn btn-ghost" id="previewBtn" type="button">Preview Resume</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Resume modal -->
+<div class="modal" id="resumeModal" role="dialog" aria-modal="true" aria-label="Resume preview">
+  <div class="modal-inner">
+    <button class="modal-close" id="modalClose" aria-label="Close preview">✕</button>
+    <img src="resume-preview.jpg" alt="Sneka P's resume" />
+    <p class="modal-caption">Full document available as a downloadable PDF above.</p>
+  </div>
+</div>
+
+<!-- ============================= CONTACT ============================= -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Contact</p>
+      <h2>Let's talk about an opportunity.</h2>
+      <p>Open to roles in hospital administration, patient care coordination and healthcare operations.</p>
+    </div>
+    <div class="contact-grid reveal reveal-stagger">
+      <div class="c-card" style="--i:0">
+        <div class="c-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div><h4>Phone</h4><p><a href="tel:+917397630151">7397630151</a></p></div>
+      </div>
+      <div class="c-card" style="--i:1">
+        <div class="c-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z" stroke="#fff" stroke-width="1.7"/><path d="M22 6l-10 7L2 6" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div><h4>Email</h4><p><a href="mailto:mssneka902@gmail.com">mssneka902@gmail.com</a></p></div>
+      </div>
+      <div class="c-card" style="--i:2">
+        <div class="c-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10" r="3" stroke="#fff" stroke-width="1.7"/></svg></div>
+        <div><h4>Location</h4><p>2/46, Nehru Nagar, Maruthur,<br>Trichy – 621112</p></div>
+      </div>
+      <div class="c-card" style="--i:3">
+        <div class="c-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div><h4>Status</h4><p>Open to opportunities</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> <b>Sneka P</b>. Built with care.</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- year ---------- */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------- header on scroll ---------- */
+  const header = document.getElementById('siteHeader');
+  const onScroll = () => {
+    if(window.scrollY > 30){ header.classList.add('scrolled'); }
+    else{ header.classList.remove('scrolled'); }
+  };
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- mobile nav ---------- */
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* ---------- scroll reveal ---------- */
+  const revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -60px 0px'});
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+
+  /* ---------- animated counters ---------- */
+  const counters = document.querySelectorAll('[data-count]');
+  const animateCounter = (el) => {
+    const target = parseInt(el.getAttribute('data-count'), 10) || 0;
+    let cur = 0;
+    const duration = 900;
+    const startTime = performance.now();
+    const step = (now) => {
+      const p = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      cur = Math.round(eased * target);
+      el.textContent = cur;
+      if(p < 1) requestAnimationFrame(step);
+      else el.textContent = target;
+    };
+    requestAnimationFrame(step);
+  };
+  if('IntersectionObserver' in window){
+    const cio = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          animateCounter(entry.target);
+          cio.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.5});
+    counters.forEach(c => cio.observe(c));
+  } else {
+    counters.forEach(c => c.textContent = c.getAttribute('data-count'));
+  }
+
+  /* ---------- 3D tilt on hero photo ---------- */
+  const tiltPhoto = document.getElementById('tiltPhoto');
+  if(tiltPhoto && window.matchMedia('(hover: hover)').matches){
+    tiltPhoto.addEventListener('mousemove', (e) => {
+      const r = tiltPhoto.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      tiltPhoto.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg) scale(1.02)`;
+    });
+    tiltPhoto.addEventListener('mouseleave', () => {
+      tiltPhoto.style.transform = 'rotateY(0) rotateX(0) scale(1)';
+    });
+  }
+
+  /* ---------- 3D tilt on skill/timeline cards ---------- */
+  const tiltCards = document.querySelectorAll('.skill-card, .stat-card, .i-card, .x-card');
+  if(window.matchMedia('(hover: hover)').matches){
+    tiltCards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(700px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  /* ---------- parallax blobs ---------- */
+  const blobs = document.querySelectorAll('.blob');
+  document.addEventListener('mousemove', (e) => {
+    const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+    const dx = (e.clientX - cx) / cx, dy = (e.clientY - cy) / cy;
+    blobs.forEach((b, i) => {
+      const factor = (i + 1) * 8;
+      b.style.marginLeft = `${dx * factor}px`;
+      b.style.marginTop = `${dy * factor}px`;
+    });
+  }, {passive:true});
+
+  /* ---------- resume modal ---------- */
+  const modal = document.getElementById('resumeModal');
+  const openers = [document.getElementById('resumeThumb'), document.getElementById('previewBtn')];
+  const closeBtn = document.getElementById('modalClose');
+  const openModal = () => {
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  };
+  const closeModal = () => {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  };
+  openers.forEach(el => {
+    if(!el) return;
+    el.addEventListener('click', openModal);
+    el.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openModal(); }
+    });
+  });
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeModal(); });
+
+})();
+</script>
+</body>
+</html>
